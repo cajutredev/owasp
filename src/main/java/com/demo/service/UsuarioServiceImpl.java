@@ -1,6 +1,7 @@
 package com.demo.service;
 
 import com.demo.entity.Usuario;
+import com.demo.repository.UsuarioParameterizedRepository;
 import com.demo.repository.UsuarioRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
@@ -14,6 +15,10 @@ public class UsuarioServiceImpl implements UsuarioService {
 
     @Inject
     private UsuarioRepository usuarioRepository;
+
+    @Inject
+    private UsuarioParameterizedRepository usuarioPRepository;
+
 
     @PersistenceContext(unitName = "UsuariosPU")
     private EntityManager entityManager;
@@ -136,12 +141,12 @@ public class UsuarioServiceImpl implements UsuarioService {
 
     @Override
     public List<Usuario> findByName(String nombre) {
-        return usuarioRepository.findByName(nombre);
+        return usuarioPRepository.findByName(nombre);
     }
 
     @Override
     public List<Object[]> findByNameUnion(String nombre) {
-        return usuarioRepository.findByNameUnion(nombre);
+        return usuarioPRepository.findByNameUnion(nombre);
     }
 
     @Override

@@ -1,5 +1,7 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ page import="com.demo.entity.Usuario, java.util.List" %>
+<%@ page import="org.owasp.encoder.Encode" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%!
     /*private String escapeHtml(String value) {
         if (value == null) {
@@ -74,7 +76,7 @@
                       action="${pageContext.request.contextPath}/usuarios">
                     <label class="visually-hidden" for="user-search">Buscar por nombre</label>
                     <input id="user-search" type="search" name="nombre"
-                           value="<%= busquedaNombre %>"
+                           value="<c:out value='<%= busquedaNombre %>' />"
                            placeholder="Buscar por nombre..." maxlength="300" autocomplete="off">
                     <button class="action-button update-button" type="submit">Buscar</button>
                 </form>
@@ -106,7 +108,7 @@
                         <tr data-user-row>
                             <td class="id-cell"><%= userId %></td>
                             <td class="name-cell"><%= usuario.getNombre() %></td>
-                            <td><%= usuario.getPrimerApellido() %></td>
+                            <td><%= Encode.forHtml(usuario.getPrimerApellido()) %></td>
                             <td><%= usuario.getEmail() %></td>
                             <td><span class="status-badge <%= usuario.isActivo() ? "is-active" : "is-inactive" %>"><%= usuario.isActivo() ? "Activo" : "Inactivo" %></span></td>
                             <td class="actions-cell">

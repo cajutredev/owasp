@@ -1,6 +1,7 @@
 package com.demo.service;
 
 import com.demo.entity.Usuario;
+import com.demo.repository.UsuarioParameterizedRepository;
 import com.demo.repository.UsuarioRepository;
 import com.demo.security.PasswordHasher;
 import com.demo.security.PasswordHasherSha256;
@@ -13,6 +14,8 @@ public class AutenticacionServiceImpl implements AutenticacionService {
 
     @Inject
     private UsuarioRepository usuarioRepository;
+    @Inject
+    private UsuarioParameterizedRepository usuarioPRepository;
 
     // TODO Metodo correcto de autenticacion
     @Override
@@ -37,13 +40,13 @@ public class AutenticacionServiceImpl implements AutenticacionService {
 
         // return usuario;
         String passwordHash = PasswordHasherSha256.hash(password);
-        return usuarioRepository.autenticathe(email, passwordHash);
+        return usuarioPRepository.autenticathe(email, passwordHash);
     }
 
     @Override
     public Usuario autenticatheXss(String email, String password) {
 
         String passwordHash = PasswordHasherSha256.hash(password);
-        return usuarioRepository.autenticatheXss(email, passwordHash);
+        return usuarioPRepository.autenticatheXss(email, passwordHash);
     }
 }

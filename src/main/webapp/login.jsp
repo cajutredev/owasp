@@ -42,7 +42,7 @@
                     Correo electrónico
                     <input id="email" type="text" name="email" maxlength="350"
                            autocomplete="username" required
-                           value="<%= email %>">
+                           value="<%= escapeHtml(email) %>">
                 </label>
 
                 <label class="form-field" for="password">
