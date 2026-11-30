@@ -1,0 +1,30 @@
+
+services:
+  db:
+    image: postgres:16
+    container_name: owasp-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: usuarios
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: root
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/init:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d usuarios"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - owasp-network
+
+volumes:
+  postgres_data:
+
+networks:
+  owasp-network:
+    name: owasp-network
+    driver: bridge

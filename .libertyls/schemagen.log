@@ -1,0 +1,17 @@
+CWWKG0030E: La referencia de pid com.ibm.ws.sslchannel.options indicada en la extensión ibm:reference no existe.
+CWWKG0030E: La referencia de pid com.ibm.ws.classloading.sharedlibrary indicada en la extensión ibm:reference no existe.
+CWWKG0030E: La referencia de pid com.ibm.ws.jdbc.dataSource indicada en la extensión ibm:reference no existe.
+CWWKG0030E: La referencia de pid com.ibm.ws.persistence.databaseStore indicada en la extensión ibm:reference no existe.
+CWWKG0030E: La referencia de pid com.ibm.ws.context.service indicada en la extensión ibm:reference no existe.
+CWWKG0030E: La referencia de pid com.ibm.ws.context.service indicada en la extensión ibm:reference no existe.
+CWWKG0030E: La referencia de pid com.ibm.ws.ssl.keystore indicada en la extensión ibm:reference no existe.
+CWWKG0030E: La referencia de pid com.ibm.ws.ssl.keystore indicada en la extensión ibm:reference no existe.
+CWWKG0030E: La referencia de pid com.ibm.ws.ssl.keystore indicada en la extensión ibm:reference no existe.
+CWWKG0030E: La referencia de pid com.ibm.ws.ssl.repertoire indicada en la extensión ibm:reference no existe.
+CWWKG0030E: La referencia de pid com.ibm.ws.sslchannel.options indicada en la extensión ibm:reference no existe.
+CWWKG0030E: La referencia de pid com.ibm.ws.messaging.security indicada en la extensión ibm:reference no existe.
+CWWKG0030E: La referencia de pid com.ibm.ws.sslchannel.options indicada en la extensión ibm:reference no existe.
+CWWKG0030E: La referencia de pid com.ibm.ws.persistence.databaseStore indicada en la extensión ibm:reference no existe.
+CWWKG0030E: La referencia de pid com.ibm.ws.context.service indicada en la extensión ibm:reference no existe.
+CWWKG0030E: La referencia de pid com.ibm.ws.classloading.sharedlibrary indicada en la extensión ibm:reference no existe.
+CWWKG0109I: Se ha creado el esquema en el archivo [C:\CursoOWASP\sql-injection\.libertyls\ol-26.0.0.11.xsd].

@@ -1,0 +1,16 @@
+
+{
+    "name": "OWASP Development",
+    "dockerComposeFile": "../compose.yaml",
+    "service": "app",
+    "workspaceFolder": "/owasp",
+    "shutdownAction": "stopCompose",
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "vscjava.vscode-java-pack",
+                "redhat.vscode-yaml"
+            ]
+        }
+    }
+}
