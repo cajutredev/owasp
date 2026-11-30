@@ -26,6 +26,7 @@ services:
   app:
     image: cajutre/owasp-app:1.0
     container_name: owasp-app
+    working_dir: /owasp
     command: ["sleep", "infinity"]
     ports:
       - "9080:9080"
