@@ -139,7 +139,7 @@ const mensaje = decodeURIComponent(
     window.location.hash.substring(1)
 );
     if (mensaje) {
-        document.getElementById("mensaje").innerHTML = mensaje;
+        document.getElementById("mensaje").textContent = mensaje;
     }
 </script>
 </html>
