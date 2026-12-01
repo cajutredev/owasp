@@ -110,10 +110,10 @@ public class UsuarioController extends HttpServlet {
         request.setAttribute("usuario", usuario);
         if (usuario != null && request.getParameter("csrf") != null) {
             // TODO: Secure mode
-            // request.setAttribute("csrfToken",
-            // CsrfToken.getOrCreateToken(request.getSession()));
-            request.setAttribute("csrfToken", CsrfTokenVulnerable.generateToken(
-                    request.getSession().getAttribute("email").toString()));
+            request.setAttribute("csrfToken",
+                CsrfToken.getOrCreateToken(request.getSession()));
+            // request.setAttribute("csrfToken", CsrfTokenVulnerable.generateToken(
+            //         request.getSession().getAttribute("email").toString()));
         }
         request.setAttribute("departamentos", departamentoService.findAll());
         request.setAttribute("roles", rolService.findAll());
@@ -128,15 +128,16 @@ public class UsuarioController extends HttpServlet {
         try {
             String action = required(request, "action", 20);
             // TODO: Secure mode
-            // if ("update".equals(action)
-            // && request.getParameter("csrf") != null
-            // && !CsrfToken.validateToken(
-            // request.getSession(false), request.getParameter("csrf"))) {
             if ("update".equals(action)
-                    && request.getParameter("csrf") != null
-                    && !CsrfTokenVulnerable.validateToken(
-                            request.getSession().getAttribute("email").toString(),
-                            request.getParameter("csrf"))) {
+                && request.getParameter("csrf") != null
+                && !CsrfToken.validateToken(
+                    request.getSession(), 
+                    request.getParameter("csrf"))) {
+            // if ("update".equals(action)
+            //         && request.getParameter("csrf") != null
+            //         && !CsrfTokenVulnerable.validateToken(
+            //                 request.getSession().getAttribute("email").toString(),
+            //                 request.getParameter("csrf"))) {
                 response.sendError(HttpServletResponse.SC_FORBIDDEN, "Invalid CSRF token");
                 return;
             }
