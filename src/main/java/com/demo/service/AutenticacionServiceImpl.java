@@ -1,16 +1,23 @@
 package com.demo.service;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 import com.demo.entity.Usuario;
 import com.demo.repository.UsuarioRepository;
 import com.demo.repository.UsuarioRepositoryData;
 import com.demo.security.JakartaPasswordHasher;
-import com.demo.security.PasswordHasher;
 import com.demo.security.PasswordHasherSha256;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
+import jakarta.inject.Named;
 
 @ApplicationScoped
+@Named("AutenticacionService")
 public class AutenticacionServiceImpl implements AutenticacionService {
+
+    private static final Logger LOGGER = LogManager.getLogger(AutenticacionServiceImpl.class);
+    private static final int ALERT_THRESHOLD = 5;
 
     @Inject
     private UsuarioRepository usuarioRepository;
@@ -22,8 +29,6 @@ public class AutenticacionServiceImpl implements AutenticacionService {
     // TODO Metodo correcto de autenticacion
     @Override
     public Usuario autenticar(String email, String password) {
-        // TODO Se comenta el codigo para permitir la autenticacion por medio
-        // de sql injection
 
         // Validar email
         if (email == null
@@ -35,17 +40,17 @@ public class AutenticacionServiceImpl implements AutenticacionService {
         }
 
         Usuario usuario = usuarioRepositoryData.findByEmail(email);
-        if (usuario == null
+        boolean authenticated = usuario == null
                 || !usuario.isActivo()
-                // || !PasswordHasher.verify(password, usuario.getPasswordHash())) {
-                //|| !PasswordHasherSha256.verify(password, usuario.getPasswordHash())) {
-                || !jakartaPasswordHasher.verify(password, usuario.getPasswordHash())) {
-            return null;
+                || !jakartaPasswordHasher.verify(password, usuario.getPasswordHash());
+        
+        if (authenticated) {
+            LOGGER.info("Autenticacion exitosa para la cuenta={}", email);
+            return usuario;
         }
 
-        return usuario;
-        // String passwordHash = PasswordHasherSha256.hash(password);
-        // return usuarioRepository.autenticathe(email, passwordHash);
+        LOGGER.info("Autenticacion fallida para la cuenta={}", email);
+        return null;
     }
 
     @Override
