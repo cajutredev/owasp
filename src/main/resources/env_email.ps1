@@ -1,0 +1,8 @@
+$env:SMTP_HOST = "sandbox.smtp.mailtrap.io"
+$env:SMTP_PORT = "2525"
+$env:SMTP_FROM = "alerts@ejemplo.com"
+$env:SECURITY_ADMIN_EMAIL = "admin@ejemplo.com"
+$env:SMTP_USERNAME = ""
+$env:SMTP_STARTTLS = "true"
+$env:SMTP_SSL = "false"
+$env:SMTP_PASSWORD = ""
