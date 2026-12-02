@@ -5,6 +5,7 @@ import com.demo.security.PasswordHasher;
 import com.demo.security.PasswordHasherSha256;
 import com.demo.security.CsrfToken;
 import com.demo.security.CsrfTokenVulnerable;
+import com.demo.security.JakartaPasswordHasher;
 import com.demo.service.DepartamentoService;
 import com.demo.service.RolService;
 import com.demo.service.UsuarioService;
@@ -36,6 +37,9 @@ public class UsuarioController extends HttpServlet {
 
     @Inject
     private RolService rolService;
+
+    @Inject 
+    private JakartaPasswordHasher jakartaPasswordHasher;
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
@@ -166,7 +170,7 @@ public class UsuarioController extends HttpServlet {
                 required(request, "primerApellido", 100),
                 optional(request, "segundoApellido", 100),
                 email(request),
-                PasswordHasherSha256.hash(password),
+                jakartaPasswordHasher.hash(password),
                 optional(request, "telefono", 20),
                 optional(request, "perfil", 2048),
                 departmentId,

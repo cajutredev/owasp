@@ -10,7 +10,7 @@ import javax.crypto.spec.PBEKeySpec;
 
 public final class PasswordHasher {
 
-    private static final int ITERATIONS = 600_000;
+    private static final int ITERATIONS = 1_600_000;
     private static final int SALT_LENGTH_BYTES = 16;
     private static final int HASH_LENGTH_BITS = 256;
     private static final SecureRandom SECURE_RANDOM = new SecureRandom();
