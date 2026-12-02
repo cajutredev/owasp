@@ -11,8 +11,6 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import java.io.IOException;
 
-import org.apache.commons.text.StringSubstitutor;
-
 @WebServlet(name = "AuthenticationController", urlPatterns = {"/authentication", "/logout"})
 public class AuthenticationController extends HttpServlet {
 
@@ -58,9 +56,6 @@ public class AuthenticationController extends HttpServlet {
         //Usuario usuario = autenticacionService.autenticatheXss(
         //    email.trim(), password);
         if (usuario == null) {
-
-            StringSubstitutor interpolador = StringSubstitutor.createInterpolator();
-            interpolador.replace(email);
             showLoginError(request, response, email);
             return;
         }

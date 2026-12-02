@@ -34,7 +34,6 @@ services:
 
     volumes:
       - .:/owasp
-      - owasp_target:/owasp/target
       - maven_cache:/root/.m2
 
     depends_on:
@@ -49,7 +48,6 @@ services:
 volumes:
   postgres_data:
   maven_cache:
-  owasp_target:
 
 networks:
   owasp-network:
