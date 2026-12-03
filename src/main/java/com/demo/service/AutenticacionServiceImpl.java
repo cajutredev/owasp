@@ -35,6 +35,8 @@ public class AutenticacionServiceImpl implements AutenticacionService {
     private JakartaPasswordHasher jakartaPasswordHasher;
     @Inject
     private IntentoAutenticacionRepository intentoAutenticacionRepository;
+    @Inject 
+    private EmailService emailService;
 
     // TODO Metodo correcto de autenticacion
     @Override
@@ -44,9 +46,9 @@ public class AutenticacionServiceImpl implements AutenticacionService {
         OffsetDateTime now = OffsetDateTime.now(ZoneOffset.UTC);
 
         Usuario usuario = usuarioRepositoryData.findByEmail(email);
-        boolean authenticated = usuario == null
-                || !usuario.isActivo()
-                || !jakartaPasswordHasher.verify(password, usuario.getPasswordHash());
+        boolean authenticated = usuario != null
+                && usuario.isActivo()
+                && jakartaPasswordHasher.verify(password, usuario.getPasswordHash());
         
         if (authenticated) {
             LOGGER.info("Autenticacion exitosa para la cuenta={}", email);
