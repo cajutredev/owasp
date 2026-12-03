@@ -20,4 +20,15 @@
         </cookie-config>
         <tracking-mode>COOKIE</tracking-mode>
     </session-config>
+    <!-- Se debe usar un canal seguro de comunicacion para compartir recurso -->
+    <!-- Esta configuracion es para el servidor -->
+    <security-constraint>
+        <web-resource-collection>
+            <web-resource-name>Usuarios Web</web-resource-name>
+            <url-pattern>/*</url-pattern>
+        </web-resource-collection>
+        <user-data-constraint>
+            <transport-guarantee>CONFIDENTIAL</transport-guarantee>
+        </user-data-constraint>
+    </security-constraint>
 </web-app>
