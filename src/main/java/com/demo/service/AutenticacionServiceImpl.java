@@ -19,6 +19,7 @@ import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
 import jakarta.mail.MessagingException;
+import jakarta.transaction.Transactional;
 
 @ApplicationScoped
 @Named("AutenticacionService")
@@ -41,6 +42,7 @@ public class AutenticacionServiceImpl implements AutenticacionService {
     // TODO Metodo correcto de autenticacion
     @Override
     @ValidAuthenticationInput 
+    @Transactional 
     public Usuario autenticar(String email, String password) {
 
         OffsetDateTime now = OffsetDateTime.now(ZoneOffset.UTC);
