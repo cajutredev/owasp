@@ -1,0 +1,3 @@
+.\target\liberty\wlp\bin\securityUtility encode root
+.\target\liberty\wlp\bin\securityUtility generateAESKey --createConfigFile=C:\CursoOWASP\secrets\aesConfig.xml
+.\target\liberty\wlp\bin\securityUtility encode --encoding=aes --aesConfigFile=C:\CursoOWASP\secrets\aesConfig.xml hola123

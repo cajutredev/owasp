@@ -1,0 +1,5 @@
+john --list=formats | grep -i pbkdf2
+john --list=formats | tr ',' '\n' | grep -i pbkdf2
+john --format=PBKDF2-HMAC-SHA256 --wordlist=rockyou.txt hashes.txt
+john --show --format=PBKDF2-HMAC-SHA256 hashes.txt
+john --format=PBKDF2-HMAC-SHA256 --wordlist=rockyou.txt --fork=4 hashes.txt

